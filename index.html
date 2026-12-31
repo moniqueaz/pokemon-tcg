@@ -61,24 +61,35 @@ h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.045em;margin
 .results-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 18px}
 .filters select{background:#111c2e;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 32px 9px 11px;max-width:240px;outline:none}
-.card-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.card-action,.modal-action{border:1px solid #465875;background:#1a2a42;color:#cbd8e9;border-radius:7px;padding:5px 7px;font-size:10px;line-height:1.2}.card-action.active,.modal-action.active{border-color:var(--accent);color:var(--accent);background:#f5b94212}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.collection-progress{font-size:11px;color:var(--muted);margin:0 0 12px}
-.collection{margin:24px 0 30px}
-.collection-head{display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);padding:10px 0 12px;margin-bottom:13px;min-height:76px}
-.collection-head.no-artwork{min-height:0;gap:0}
-.collection-brand{width:112px;height:54px;flex:0 0 112px;display:flex;align-items:center;justify-content:center}
-.collection-logo{max-width:100%;max-height:54px;object-fit:contain}
-.collection-symbol{width:36px;height:36px;object-fit:contain}
-.collection-title{min-width:0;flex:1}
-.collection-head h3{font-size:15px;margin:0}
-.collection-head span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
-@media(max-width:420px){.collection-brand{width:76px;flex-basis:76px}.collection-logo{max-height:44px}.collection-symbol{width:30px;height:30px}}
-.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.tcg-card{background:#142138;border:1px solid #2a3a53;border-radius:14px;padding:9px;transition:.18s;cursor:pointer;min-width:0}
-.tcg-card:hover{transform:translateY(-4px);border-color:#d9a83f;box-shadow:0 12px 25px #0005}
-.tcg-card img,.card-image-placeholder{width:100%;display:flex;aspect-ratio:0.72;object-fit:contain;border-radius:9px;background:#0b1423}.card-image-placeholder{align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:12px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed #344660}.card-image-placeholder strong{font-size:25px;color:#647894;font-weight:500}.modal-image-placeholder{width:100%;min-height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--muted);background:#0b1423;border-radius:12px;text-align:center;padding:20px}.modal-image-placeholder strong{font-size:34px;color:#647894;font-weight:500}.hidden{display:none!important}
-.card-title{font-size:12px;font-weight:800;margin:9px 2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-sub{font-size:10px;color:var(--muted);margin:0 2px}
-.rarity{display:inline-block;margin:7px 2px 1px;border:1px solid #465875;border-radius:5px;padding:2px 5px;font-size:9px;color:#c9d5e6}
+.card-action,.modal-action{border:1px solid #465875;background:#1a2a42;color:#cbd8e9;border-radius:7px;padding:5px 7px;font-size:10px;line-height:1.2}.card-action.active,.modal-action.active{border-color:var(--accent);color:var(--accent);background:#f5b94212}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.collection-progress{font-size:11px;color:var(--muted);margin:0 0 12px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;align-items:start}
+.tcg-card{background:#142138;border:1px solid #2a3a53;border-radius:14px;padding:10px;transition:border-color .18s ease,box-shadow .18s ease;cursor:pointer;min-width:0;position:relative}
+.tcg-card:hover,.tcg-card:focus-visible{transform:none;border-color:#d9a83f;box-shadow:0 0 0 1px #d9a83f55,0 8px 20px #0004}
+.tcg-card:focus-visible{outline:2px solid #d9a83f;outline-offset:3px}
+.card-visual{position:relative;width:100%;}
+.tcg-card .card-visual>img,.tcg-card .card-visual>.card-image-placeholder{width:100%;display:flex;aspect-ratio:0.72;object-fit:contain;border-radius:9px;background:#0b1423}
+.card-image-placeholder{align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:12px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed #344660}
+.card-image-placeholder strong{font-size:25px;color:#647894;font-weight:500}
+.card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 1px 0;min-height:40px}
+.card-action-icon{appearance:none;-webkit-appearance:none;width:42px;height:42px;padding:0;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:#aebed3;cursor:pointer;transition:color .15s,transform .15s}
+.card-action-icon:hover{transform:scale(1.1);background:transparent}
+.card-action-icon:focus-visible{outline:2px solid #8fa9cc;outline-offset:2px;border-radius:5px}
+.card-action-icon svg{display:block;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card-favorite.active{color:#ff6682}
+.card-favorite.active svg{fill:#ff6682}
+.owned-ribbon{color:#f5c542}
+.owned-ribbon svg{width:29px;height:36px;overflow:visible}
+.owned-ribbon .ribbon-shape{fill:transparent;stroke:#f5c542;stroke-width:1.7;stroke-linejoin:round;transition:fill .16s,stroke .16s}
+.owned-ribbon.active .ribbon-shape{fill:#f5c542;stroke:#111720;stroke-width:1.25}
+.owned-ribbon:hover{color:#ffdb62}
+.card-title{font-size:15px;font-weight:850;margin:5px 2px 4px;line-height:1.25;min-height:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.collection-meta{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:0;margin:2px 2px 0;color:var(--muted);font-size:12px;line-height:1.35;min-width:0}
+.collection-meta .collection-brand{width:80px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:flex-start}
+.collection-meta .collection-logo{max-width:80px;max-height:42px;width:auto;height:auto;object-fit:contain;object-position:left center}
+.collection-name{display:block;width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:0}
+.card-sub{font-size:12px;line-height:1.4;color:var(--muted);margin:5px 2px 0}
+.rarity{display:inline-block;margin:6px 2px 1px;border:1px solid #465875;border-radius:5px;padding:3px 7px;font-size:10px;color:#c9d5e6}
+.modal-image-placeholder{width:100%;min-height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--muted);background:#0b1423;border-radius:12px;text-align:center;padding:20px}.modal-image-placeholder strong{font-size:34px;color:#647894;font-weight:500}.hidden{display:none!important}
 .empty{padding:35px 20px;text-align:center;border:1px dashed #3b4c65;border-radius:15px;color:var(--muted)}
 .empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:5px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:11px;padding:22px;text-align:center}
@@ -98,7 +109,7 @@ footer a{color:#e7bd65}
  main{padding:27px 14px 50px}.topbar-inner{padding:12px 14px}.hero{grid-template-columns:1fr}.pill{justify-self:start}
  .pokemon-card{grid-template-columns:76px 1fr;gap:12px}.pokemon-art{width:76px;height:76px}.stats{grid-column:1/-1}.stat{flex:1}
  .search-row{flex-direction:column}.primary{width:100%}.results-head{align-items:start;flex-direction:column}
- .card-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}
+ .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .modal-box{grid-template-columns:1fr;gap:10px;padding:18px;max-width:430px}.modal-image{max-height:48vh;width:auto;max-width:100%;margin:auto}
 }
 </style>
@@ -112,16 +123,16 @@ footer a{color:#e7bd65}
 </header>
 <main>
   <section class="hero">
-    <div><div class="eyebrow">Descubra todas as versões</div><h1>Encontre seu Pokémon.<br>Colecione todas as cartas.</h1><p>Pesquise um Pokémon e explore suas cartas do Pokémon Estampas Ilustradas, organizadas por coleção e raridade.</p></div>
+    <div><div class="eyebrow">Descubra todas as versões</div><h1>Encontre seu Pokémon.<br>Colecione todas as cartas.</h1><p>Pesquise um Pokémon e explore todas as suas cartas em uma grade única, com filtros por coleção e raridade.</p></div>
     <div class="pill">Pokémon TCG · catálogo em inglês</div>
   </section>
 
   <section class="search-panel">
     <form id="searchForm" class="search-row">
-      <div class="search-wrap"><span class="search-icon">⌕</span><input id="pokemonInput" autocomplete="off" placeholder="Busque pelo nome do Pokémon ou número da Pokédex…" aria-label="Nome do Pokémon ou número da Pokédex"></div>
-      <button class="primary" type="submit">Buscar Pokémon</button>
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="pokemonInput" autocomplete="off" placeholder="Digite o nome ou número da Pokédex…" aria-label="Nome ou número da Pokédex do Pokémon"></div>
+      <button class="primary" type="submit">Buscar</button>
     </form>
-    <div class="hint">Digite um nome, como Pikachu, Charizard ou Eevee — ou informe um número da Pokédex Nacional.</div>
+    <div class="hint">Busque pelo nome do Pokémon ou pelo número da Pokédex. Ex.: Pikachu ou 25.</div>
     <div class="suggestions">
       <button class="suggestion" data-name="pikachu">Pikachu</button>
       <button class="suggestion" data-name="charizard">Charizard</button>
@@ -144,10 +155,10 @@ footer a{color:#e7bd65}
   <section id="resultsSection" hidden>
     <div class="results-head"><div><h2>Coleção de cartas</h2><p id="resultDescription"></p></div><div class="pill" id="totalBadge">0 cards</div></div>
     <div class="filters">
-      <select id="languageFilter" aria-label="Idioma do catálogo"><option value="pt-br" selected>Português (Brasil)</option><option value="en">Inglês</option></select>
+      <select id="languageFilter" aria-label="Idioma dos dados das cartas"><option value="en">Catálogo internacional (inglês)</option><option value="pt-br">Português (Brasil · parcial)</option></select>
       <select id="setFilter" aria-label="Filtrar por coleção"><option value="">Todas as coleções</option></select>
       <select id="rarityFilter" aria-label="Filtrar por raridade"><option value="">Todas as raridades</option></select>
-      <select id="sortFilter" aria-label="Ordenar cartas"><option value="set">Ordenar: coleção</option><option value="name">Ordenar: nome da carta</option><option value="number">Ordenar: número da carta</option></select>
+      <select id="sortFilter" aria-label="Ordenar cartas"><option value="year-desc">Ano da edição: mais recente</option><option value="year-asc">Ano da edição: mais antiga</option><option value="set">Ordenar: coleção</option><option value="name">Ordenar: nome da carta</option><option value="number">Ordenar: número da carta</option></select>
       <select id="statusFilter" aria-label="Filtrar por status da coleção"><option value="">Todas as cartas</option><option value="favorites">Favoritas</option><option value="owned">Cartas que tenho</option><option value="missing">Cartas que faltam</option></select>
     </div>
     <div id="cardResults"></div>
@@ -166,15 +177,15 @@ footer a{color:#e7bd65}
 <script>
 const POKE_API = "https://pokeapi.co/api/v2";
 const TCG_API_BASE = "https://api.tcgdex.net/v2";
-const LANGUAGE_STORAGE_KEY = "pokedex-tcg-language-v1";
+const LANGUAGE_STORAGE_KEY = "pokedex-tcg-language-v2";
 const $ = (id) => document.getElementById(id);
 let currentLanguage = (() => {
-  try { return localStorage.getItem(LANGUAGE_STORAGE_KEY) || "pt-br"; }
-  catch (_) { return "pt-br"; }
+  try { return localStorage.getItem(LANGUAGE_STORAGE_KEY) || "en"; }
+  catch (_) { return "en"; }
 })();
-if (!['pt-br', 'en'].includes(currentLanguage)) currentLanguage = 'pt-br';
+if (!['pt-br', 'en'].includes(currentLanguage)) currentLanguage = 'en';
 function tcgApi() { return `${TCG_API_BASE}/${currentLanguage}`; }
-function languageLabel() { return currentLanguage === 'pt-br' ? 'Português (Brasil)' : 'Inglês'; }
+function languageLabel() { return currentLanguage === 'pt-br' ? 'Português (Brasil, cobertura parcial)' : 'catálogo internacional em inglês'; }
 let allCards = [];
 let activePokemon = null;
 let searchVersion = 0;
@@ -215,7 +226,7 @@ function updateModalCollectionActions(card) {
   owned.textContent = state.owned ? "✓ Tenho esta carta" : "＋ Marcar como adquirida";
 }
 
-function updateCatalogBadge() { const badge = document.querySelector(".hero .pill"); if (badge) badge.textContent = `Pokémon TCG · catálogo em ${currentLanguage === "pt-br" ? "português" : "inglês"}`; }
+function updateCatalogBadge() { const badge = document.querySelector(".hero .pill"); if (badge) badge.textContent = currentLanguage === "pt-br" ? "Catálogo em português · cobertura parcial" : "Catálogo internacional · interface em português"; }
 function setMessage(text, type="") {
   $("message").className = "message " + type;
   $("message").textContent = text;
@@ -264,49 +275,168 @@ function createCardImage(card, preferredQuality="low", modal=false) {
   return img;
 }
 
+async function searchCardById(cardId, version) {
+  allCards = [];
+  activePokemon = null;
+  $("pokemonCard").classList.remove("visible");
+  $("resultsSection").hidden = true;
+  loading(`Buscando a carta ${cardId.toUpperCase()}…`);
+  try {
+    const detail = await fetchCardDetail(cardId.toLowerCase());
+    if (version !== searchVersion) return;
+    if (!detail || !detail.id) throw new Error("Carta não encontrada. Confira o ID informado.");
+    const card = { ...detail, _detailsLoaded: true };
+    if (!card.set?.id) card.set = { id: card.id.slice(0, card.id.lastIndexOf("-")), name: "Coleção desconhecida" };
+    allCards = [card];
+    populateFilters(allCards);
+    $("resultsSection").hidden = false;
+    $("resultDescription").textContent = `Resultado direto para o ID ${card.id}. Dados da carta fornecidos pela TCGdex.`;
+    renderCards();
+    hydrateSetArtwork(allCards, version);
+    setMessage(`Carta ${card.id} encontrada.`, "success");
+  } catch (error) {
+    if (version === searchVersion) setMessage(error.message || `Não foi possível localizar ${cardId}.`, "error");
+  }
+}
+
+async function searchCardByLocalNumber(number, version, options = {}) {
+  allCards = [];
+  activePokemon = null;
+  $("pokemonCard").classList.remove("visible");
+  $("resultsSection").hidden = true;
+  loading(`Buscando cartas de número ${number} em todas as coleções…`);
+  try {
+    const numbers = [...new Set([String(Number(number)), String(number).padStart(3, "0")])];
+    const responses = await Promise.allSettled(numbers.map(n =>
+      fetch(`${tcgApi()}/cards?localId=eq:${encodeURIComponent(n)}`)
+    ));
+    if (version !== searchVersion) return;
+    const summaries = [];
+    for (const result of responses) {
+      if (result.status !== "fulfilled" || !result.value.ok) continue;
+      const data = await result.value.json();
+      if (Array.isArray(data)) summaries.push(...data);
+    }
+    let unique = [...new Map(summaries.map(card => [card.id, card])).values()];
+    if (options.pokemonName) {
+      const expected = options.pokemonName.toLowerCase();
+      unique = unique.filter(card => {
+        const name = String(card.name || "").toLowerCase();
+        return name === expected || name.startsWith(expected + " ");
+      });
+    }
+    if (options.total) {
+      const setIds = [...new Set(unique.map(card => String(card.id).slice(0, String(card.id).lastIndexOf("-"))))];
+      const setResults = await Promise.allSettled(setIds.map(id => fetch(`${tcgApi()}/sets/${encodeURIComponent(id)}`).then(r => r.ok ? r.json() : null)));
+      if (version !== searchVersion) return;
+      // O número após a barra representa a contagem oficial impressa na coleção,
+      // não o total de registros (que pode incluir cartas secretas/ocultas).
+      const setCounts = new Map(setResults
+        .filter(r => r.status === "fulfilled" && r.value)
+        .map(r => {
+          const count = r.value.cardCount || {};
+          const official = Number.isFinite(Number(count.official)) && count.official != null
+            ? Number(count.official)
+            : Number(count.total || 0);
+          return [r.value.id, official];
+        }));
+      unique = unique.filter(card => {
+        const setId = card.set?.id || String(card.id).slice(0, String(card.id).lastIndexOf("-"));
+        return setCounts.get(setId) === Number(options.total);
+      });
+    }
+    if (!unique.length) throw new Error(`Nenhuma carta correspondente a ${options.pokemonName ? options.pokemonName + " " : ""}${String(number).padStart(3,"0")}${options.total ? "/" + options.total : ""} foi encontrada no catálogo ${languageLabel()}.`);
+    allCards = unique.map(card => ({
+      ...card,
+      set: { id: card.id.slice(0, card.id.lastIndexOf("-")), name: "Carregando coleção…" },
+      rarity: "",
+      _detailsLoaded: false
+    }));
+    populateFilters(allCards);
+    $("resultsSection").hidden = false;
+    $("resultDescription").textContent = `Cartas com número ${number} dentro de suas respectivas coleções.`;
+    renderCards();
+    setMessage(`${allCards.length} carta(s) com número ${number} encontrada(s). Carregando detalhes…`, "success");
+    hydrateLocalNumberMetadata(allCards, version);
+    hydrateSetArtwork(allCards, version);
+  } catch (error) {
+    if (version === searchVersion) setMessage(error.message || "Não foi possível pesquisar esse número.", "error");
+  }
+}
+
+async function hydrateLocalNumberMetadata(cards, version) {
+  await Promise.all(cards.map(async card => {
+    try {
+      const detail = await fetchCardDetail(card.id);
+      if (version !== searchVersion) return;
+      applyCardDetail(card, detail);
+    } catch (_) {}
+  }));
+  if (version === searchVersion) {
+    populateFilters(cards);
+    renderCards();
+    setMessage(`${cards.length} carta(s) carregada(s).`, "success");
+  }
+}
+
 async function searchPokemon(query) {
   const clean = query.trim().toLowerCase();
-  if (!clean) { setMessage("Informe o nome de um Pokémon ou o número da Pokédex.", "error"); return; }
+  if (!clean) { setMessage("Informe o nome ou número da Pokédex de um Pokémon.", "error"); return; }
   const version = ++searchVersion;
+  const pokemonQuery = clean;
   allCards = [];
   $("pokemonCard").classList.remove("visible");
   $("resultsSection").hidden = true;
   loading("Buscando Pokémon…");
   try {
-    const pokemonResponse = await fetch(`${POKE_API}/pokemon/${encodeURIComponent(clean)}`);
-    if (!pokemonResponse.ok) throw new Error("Pokémon não encontrado. Confira a grafia ou o número da Pokédex.");
+    const pokemonResponse = await fetch(`${POKE_API}/pokemon/${encodeURIComponent(pokemonQuery)}`);
+    if (!pokemonResponse.ok) throw new Error("Pokémon não encontrado. Confira o nome ou número da Pokédex.");
     const pokemon = await pokemonResponse.json();
     if (version !== searchVersion) return;
     activePokemon = pokemon;
     loading("Buscando cartas no catálogo TCG…");
 
-    const response = await fetch(`${tcgApi()}/cards?dexId=eq:${encodeURIComponent(pokemon.id)}`);
-    if (!response.ok) throw new Error("Não foi possível acessar a base de cartas. Tente novamente.");
-    const summaries = await response.json();
+    // Combina o índice da Pokédex com a busca textual: nenhum dos dois índices é completo isoladamente.
+    const [dexResult, nameResult] = await Promise.allSettled([
+      fetch(`${tcgApi()}/dex-ids/${encodeURIComponent(pokemon.id)}`).then(async r => {
+        if (!r.ok) throw new Error("Índice da Pokédex indisponível");
+        return r.json();
+      }),
+      fetch(`${tcgApi()}/cards?name=${encodeURIComponent(pokemon.name)}`).then(async r => {
+        if (!r.ok) throw new Error("Busca por nome indisponível");
+        return r.json();
+      })
+    ]);
     if (version !== searchVersion) return;
+    const dexCards = dexResult.status === "fulfilled"
+      ? (Array.isArray(dexResult.value) ? dexResult.value : dexResult.value?.cards || []) : [];
+    const normalizedName = pokemon.name.toLowerCase();
+    const nameCards = nameResult.status === "fulfilled" && Array.isArray(nameResult.value)
+      ? nameResult.value.filter(card => {
+          const name = String(card.name || "").toLowerCase();
+          return name === normalizedName || name.startsWith(normalizedName + " ");
+        }) : [];
+    const summaries = [...new Map([...dexCards, ...nameCards].filter(c => c?.id).map(c => [c.id, c])).values()];
+    if (!summaries.length) {
+      const errors = [dexResult, nameResult].filter(r => r.status === "rejected");
+      if (errors.length === 2) throw new Error("Não foi possível consultar o catálogo de cartas. Tente novamente.");
+      setMessage(`Nenhuma carta TCG em ${languageLabel()} foi encontrada para ${titleCase(pokemon.name)}.`, "error");
+      renderPokemon(pokemon, 0, 0);
+      return;
+    }
 
-    // CardResume já contém tudo que precisamos para exibir nome, número e imagem.
-    // Os detalhes deixam de bloquear a primeira renderização.
     allCards = summaries.map(summary => ({
       ...summary,
       set: { id: summary.id.slice(0, summary.id.lastIndexOf("-")), name: "Carregando coleção…" },
       rarity: "",
       _detailsLoaded: false
     }));
-    if (!allCards.length) {
-      setMessage(`Nenhuma carta TCG em ${languageLabel()} foi encontrada para ${titleCase(pokemon.name)}.`, "error");
-      renderPokemon(pokemon, 0, 0);
-      return;
-    }
-
     populateFilters(allCards);
     renderPokemon(pokemon, allCards.length, new Set(allCards.map(c => c.set.id)).size);
     $("resultsSection").hidden = false;
-    $("resultDescription").textContent = `Exibindo cartas em ${languageLabel()} associadas à Pokédex Nacional nº ${String(pokemon.id).padStart(4,"0")}.`;
+    $("resultDescription").textContent = `Cartas em ${languageLabel()} associadas a ${titleCase(pokemon.name)} (Pokédex Nacional nº ${String(pokemon.id).padStart(4,"0")}).`;
     renderCards();
-    setMessage(`${allCards.length} cartas encontradas. Carregando nomes das coleções e raridades em segundo plano…`, "success");
-
-    // Enriquecimento em segundo plano: a coleção já está visível enquanto isso acontece.
+    setMessage(`${allCards.length} cartas encontradas. Carregando nomes das coleções e raridades…`, "success");
     hydrateCardMetadata(allCards, version);
     hydrateSetArtwork(allCards, version);
   } catch (error) {
@@ -334,6 +464,35 @@ async function fetchSetDetail(id) {
   return detail;
 }
 
+function applyCardDetail(card, detail) {
+  const currentSet = card.set || {};
+  const detailSet = detail.set || {};
+  const setId = currentSet.id || detailSet.id || String(card.id || "").slice(0, String(card.id || "").lastIndexOf("-"));
+  const mergedSet = { ...detailSet, ...currentSet };
+
+  // Não deixe o placeholder sobrescrever o nome verdadeiro vindo do detalhe da carta.
+  if (currentSet.name === "Carregando coleção…" && detailSet.name) {
+    mergedSet.name = detailSet.name;
+  }
+
+  // O Set completo é a fonte de releaseDate, logo, símbolo e contagem oficial.
+  const cachedSet = setDetailCache.get(`${currentLanguage}:${setId}`);
+  if (cachedSet) Object.assign(mergedSet, cachedSet);
+
+  Object.assign(card, detail, { set: mergedSet, _detailsLoaded: true });
+  return card;
+}
+
+function getCardSetDetails(card) {
+  const setId = card.set?.id || String(card.id || "").slice(0, String(card.id || "").lastIndexOf("-"));
+  const cachedSet = setDetailCache.get(`${currentLanguage}:${setId}`);
+  return cachedSet ? { ...(card.set || {}), ...cachedSet } : (card.set || {});
+}
+
+function getCardSetReleaseDate(card) {
+  return getCardSetDetails(card).releaseDate || "";
+}
+
 function setAssetCandidates(url, kind) {
   if (!url) return [];
   const base = String(url).replace(/\.(webp|png|jpg|jpeg)$/i, "");
@@ -341,24 +500,19 @@ function setAssetCandidates(url, kind) {
 }
 
 function createSetArtwork(set) {
+  const candidates = setAssetCandidates(set?.logo, "logo");
+  if (!candidates.length) return null;
   const wrapper = document.createElement("div");
   wrapper.className = "collection-brand";
-  const candidates = setAssetCandidates(set?.logo, "logo");
-  const symbolCandidates = setAssetCandidates(set?.symbol, "symbol");
-  const all = [...new Set([...candidates, ...symbolCandidates])];
-  if (!all.length) return null;
   const img = document.createElement("img");
   img.className = "collection-logo";
-  img.alt = set?.name ? `Logo da coleção ${set.name}` : "Identidade visual da coleção";
+  img.alt = set?.name ? `Logo da coleção ${set.name}` : "Logo da coleção";
   let index = 0;
   img.onerror = () => {
-    if (index < all.length) img.src = all[index++];
-    else {
-      wrapper.remove();
-      wrapper.closest(".collection-head")?.classList.add("no-artwork");
-    }
+    if (index < candidates.length) img.src = candidates[index++];
+    else wrapper.remove();
   };
-  img.src = all[index++];
+  img.src = candidates[index++];
   wrapper.append(img);
   return wrapper;
 }
@@ -386,8 +540,12 @@ async function hydrateCardMetadata(cards, version) {
       try {
         const detail = await fetchCardDetail(card.id);
         if (version !== searchVersion) return;
-        if (detail.category === "Pokemon" && (!Array.isArray(detail.dexId) || detail.dexId.includes(activePokemon.id))) {
-          Object.assign(card, detail, {_detailsLoaded: true});
+        const detailName = String(detail.name || "").toLowerCase();
+        const targetName = String(activePokemon?.name || "").toLowerCase();
+        const nameMatches = detailName === targetName || detailName.startsWith(targetName + " ");
+        const dexMatches = Array.isArray(detail.dexId) && detail.dexId.includes(activePokemon?.id);
+        if (detail.category === "Pokemon" && (dexMatches || nameMatches)) {
+          applyCardDetail(card, detail);
         } else {
           card._invalid = true;
         }
@@ -456,55 +614,90 @@ function renderCards() {
   cards.sort((a,b) => {
     if (sort === "name") return (a.name||"").localeCompare(b.name||"");
     if (sort === "number") return (a.localId||"").localeCompare(b.localId||"", undefined, {numeric:true});
-    return (a.set?.name||"").localeCompare(b.set?.name||"") || (a.localId||"").localeCompare(b.localId||"", undefined, {numeric:true});
+    if (sort === "year-desc" || sort === "year-asc") {
+      const dateA = Date.parse(getCardSetReleaseDate(a));
+      const dateB = Date.parse(getCardSetReleaseDate(b));
+      const validA = Number.isFinite(dateA), validB = Number.isFinite(dateB);
+      if (validA && validB && dateA !== dateB) return sort === "year-desc" ? dateB - dateA : dateA - dateB;
+      if (validA !== validB) return validA ? -1 : 1;
+    }
+    const setNameA = getCardSetDetails(a).name || "";
+    const setNameB = getCardSetDetails(b).name || "";
+    return setNameA.localeCompare(setNameB) ||
+      (a.localId||"").localeCompare(b.localId||"", undefined, {numeric:true});
   });
   $("totalBadge").textContent = `${cards.length} carta${cards.length===1?"":"s"}`;
   $("cardCount").textContent = cards.length;
-  const groups = new Map();
-  cards.forEach(card => {
-    const key = card.set?.id || "unknown";
-    if (!groups.has(key)) groups.set(key, {name:card.set?.name || key, cards:[]});
-    groups.get(key).cards.push(card);
-  });
-  const root=$("cardResults"); root.innerHTML="";
+  const root=$("cardResults");
+  root.innerHTML="";
   if (!cards.length) {
-    root.innerHTML='<div class="empty"><strong>Nenhuma carta corresponde a esses filtros.</strong>Experimente outra coleção ou raridade.</div>'; return;
+    root.innerHTML='<div class="empty"><strong>Nenhuma carta corresponde a esses filtros.</strong>Experimente outra coleção ou raridade.</div>';
+    return;
   }
-  [...groups.values()].forEach(group => {
-    const section=document.createElement("section"); section.className="collection";
-    const head=document.createElement("div"); head.className="collection-head";
-    const representative = group.cards.find(card => card.set?.logo || card.set?.symbol) || group.cards[0];
-    const artwork = createSetArtwork(representative?.set);
-    if (artwork) head.append(artwork);
-    else head.classList.add("no-artwork");
-    const title=document.createElement("div"); title.className="collection-title";
-    const h=document.createElement("h3"); h.textContent=group.name;
-    const count=document.createElement("span"); count.textContent=`${group.cards.length} carta${group.cards.length===1?"":"s"}`;
-    title.append(h,count); head.append(title);
-    const grid=document.createElement("div"); grid.className="card-grid";
-    group.cards.forEach(card => grid.append(createCardElement(card)));
-    section.append(head,grid); root.append(section);
-  });
+  const grid=document.createElement("div");
+  grid.className="card-grid";
+  cards.forEach(card => grid.append(createCardElement(card)));
+  root.append(grid);
 }
 
 function createCardElement(card) {
-  const article=document.createElement("article"); article.className="tcg-card"; article.tabIndex=0; article.setAttribute("role","button");
-  const img=createCardImage(card,"low",false);
-  const name=document.createElement("div"); name.className="card-title"; name.textContent=card.name || "Carta sem nome";
-  const sub=document.createElement("div"); sub.className="card-sub"; sub.textContent=`${card.set?.name || "Coleção desconhecida"} · ${card.localId || "—"}`;
-  const rarity=document.createElement("span"); rarity.className="rarity"; rarity.textContent=card.rarity || "Carregando detalhes";
-  const actions=document.createElement("div"); actions.className="card-actions";
+  const article=document.createElement("article");
+  article.className="tcg-card";
+  article.tabIndex=0;
+  article.setAttribute("role","group");
+  article.setAttribute("aria-label",`${card.name || "Carta Pokémon"} — ${card.set?.name || "Coleção desconhecida"}`);
+
+  const visual=document.createElement("div");
+  visual.className="card-visual";
+  visual.append(createCardImage(card,"low",false));
+
   const state=getCardState(card);
-  const favorite=document.createElement("button"); favorite.type="button"; favorite.className="card-action"+(state.favorite?" active":"");
-  favorite.textContent=state.favorite?"★ Favoritar":"☆ Favoritar"; favorite.setAttribute("aria-pressed",String(!!state.favorite));
+  const favorite=document.createElement("button");
+  favorite.type="button";
+  favorite.className="card-action-icon card-favorite"+(state.favorite?" active":"");
+  favorite.title=state.favorite?"Remover dos favoritos":"Adicionar aos favoritos";
+  favorite.setAttribute("aria-label",favorite.title);
+  favorite.setAttribute("aria-pressed",String(!!state.favorite));
+  favorite.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>';
   favorite.addEventListener("click",e=>{e.stopPropagation();updateCardState(card,"favorite");});
-  const owned=document.createElement("button"); owned.type="button"; owned.className="card-action"+(state.owned?" active":"");
-  owned.textContent=state.owned?"✓ Tenho esta carta":"＋ Tenho esta carta"; owned.setAttribute("aria-pressed",String(!!state.owned));
+
+  const owned=document.createElement("button");
+  owned.type="button";
+  owned.className="card-action-icon owned-ribbon"+(state.owned?" active":"");
+  owned.title=state.owned?"Marcar como não adquirida":"Marcar como adquirida";
+  owned.setAttribute("aria-label",owned.title);
+  owned.setAttribute("aria-pressed",String(!!state.owned));
+  owned.innerHTML='<svg viewBox="0 0 24 30" aria-hidden="true"><path class="ribbon-shape" d="M6 2.25h12a2 2 0 0 1 2 2V27l-8-5.3L4 27V4.25a2 2 0 0 1 2-2Z"/></svg>';
   owned.addEventListener("click",e=>{e.stopPropagation();updateCardState(card,"owned");});
+  const actions=document.createElement("div");
+  actions.className="card-actions";
   actions.append(favorite,owned);
-  article.append(img,name,sub,rarity,actions);
+
+  const name=document.createElement("div");
+  name.className="card-title";
+  name.textContent=card.name || "Carta sem nome";
+
+  const collection=document.createElement("div");
+  collection.className="collection-meta";
+  const artwork=createSetArtwork(card.set);
+  if (artwork) collection.append(artwork);
+  const collectionName=document.createElement("span");
+  collectionName.className="collection-name";
+  collectionName.textContent=card.set?.name || "Coleção desconhecida";
+  collection.append(collectionName);
+
+  const sub=document.createElement("div");
+  sub.className="card-sub";
+  const releaseYear=card.set?.releaseDate ? String(card.set.releaseDate).slice(0,4) : "";
+  sub.textContent=`${card.localId || "—"}${releaseYear ? ` · ${releaseYear}` : ""}`;
+
+  const rarity=document.createElement("span");
+  rarity.className="rarity";
+  rarity.textContent=card.rarity || "Carregando detalhes";
+
+  article.append(visual,actions,name,collection,sub,rarity);
   article.addEventListener("click",()=>openCard(card));
-  article.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCard(card);}});
+  article.addEventListener("keydown",e=>{if(e.target!==article)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openCard(card);}});
   return article;
 }
 
@@ -512,7 +705,7 @@ async function openCard(card) {
   activeModalCard = card;
   updateModalCollectionActions(card);
   try {
-    if (!card._detailsLoaded) Object.assign(card, await fetchCardDetail(card.id), {_detailsLoaded:true});
+    if (!card._detailsLoaded) applyCardDetail(card, await fetchCardDetail(card.id));
   } catch (_) { /* still show the available summary */ }
   const modalImage=$("modalImage"), modalFallback=$("modalImageFallback");
   modalFallback.classList.add("hidden");
